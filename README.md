@@ -245,5 +245,4 @@ publish to a public static host by itself.
 
 ## License
 
-[MIT](LICENSE) © 2026 Dani Roxberry. Vendored skills keep their own licenses, listed above and in
-`.agents/licenses/`.
+[MIT](LICENSE) © 2026 Dani Roxberry.

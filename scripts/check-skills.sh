@@ -122,14 +122,17 @@ for d in "$SKILLS"/*/; do
   printf '%s\n' "$names" | grep -Fqx "$n" || err "$n: folder in $SKILLS is not in $LOCK (unvetted skill)"
 done
 
-canon=$(cd "$SKILLS" && pwd -P)
-for link in .claude/skills .cursor/skills .grok/skills; do
-  if [ ! -d "$link" ]; then
-    err "$link is missing (should be a symlink to ../$SKILLS)"
-  elif [ "$(cd "$link" && pwd -P)" != "$canon" ]; then
-    err "$link does not resolve to $SKILLS"
-  fi
-done
+# Symlinks matter only while vendored skills exist. An empty tree has nothing to resolve.
+if [ "$vendored" -gt 0 ]; then
+  canon=$(cd "$SKILLS" && pwd -P)
+  for link in .claude/skills .cursor/skills .grok/skills; do
+    if [ ! -d "$link" ]; then
+      err "$link is missing (should be a symlink to ../$SKILLS)"
+    elif [ "$(cd "$link" && pwd -P)" != "$canon" ]; then
+      err "$link does not resolve to $SKILLS"
+    fi
+  done
+fi
 
 if [ "$fail" -ne 0 ]; then
   echo "check-skills: FAILED. Restore with 'npx skills experimental_install' or the installCommand in $LOCK." >&2
