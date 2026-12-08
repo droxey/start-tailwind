@@ -33,7 +33,19 @@ export default {
     // @custom-variant blocks use bare & with @slot.
     "nesting-selector-no-missing-scoping-root": null,
     "value-keyword-case": ["lower", { ignoreProperties: ["/^--font-/", "font-family"] }],
-    "declaration-property-value-disallowed-list": { "/^outline(-style)?$/": ["none", "0"] },
+    // Physical directions break the RTL layout tests. Use logical properties.
+    "property-disallowed-list": [
+      /^(margin|padding)-(left|right)$/,
+      /^border-(left|right)(-(width|style|color))?$/,
+      /^(left|right)$/,
+      /^border-(top|bottom)-(left|right)-radius$/,
+    ],
+    "declaration-property-value-disallowed-list": {
+      "/^outline(-style)?$/": ["none", "0"],
+      "text-align": ["left", "right"],
+      float: ["left", "right"],
+      clear: ["left", "right"],
+    },
   },
   overrides: [
     {
