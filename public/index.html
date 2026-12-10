@@ -53,6 +53,26 @@
       class="sticky inset-bs-0 z-30 border-be border-ink/10 bg-surface/95 pbs-[env(safe-area-inset-top)] backdrop-blur-sm"
     >
       <div class="mx-auto flex items-center gap-3 px-fluid-s py-2 max-inline-7xl">
+        <button
+          type="button"
+          data-open-drawer
+          aria-expanded="false"
+          aria-controls="site-drawer"
+          aria-label="Menu, open navigation"
+          class="flex items-center gap-2 rounded-md px-3 font-semibold min-block-11 min-inline-11 hover:bg-surface-raised"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="block-6 inline-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+          <span>Menu</span>
+        </button>
         <h1 class="text-step-1 font-bold">Fire Sale</h1>
         <a
           href="#target"
@@ -83,7 +103,7 @@
     </header>
 
     <main id="main" class="mx-auto grid gap-fluid-l px-fluid-s py-fluid-m max-inline-7xl">
-      <section aria-labelledby="upload-h" class="grid gap-3">
+      <section id="list" aria-labelledby="upload-h" class="grid gap-3 scroll-mbs-20">
         <h2 id="upload-h" class="text-step-2 font-bold">List something</h2>
         <div data-upload-form class="grid gap-3">
           <label
@@ -198,7 +218,7 @@
         </p>
       </section>
 
-      <section aria-labelledby="sales-h" class="grid gap-3">
+      <section id="sales" aria-labelledby="sales-h" class="grid gap-3 scroll-mbs-20">
         <h2 id="sales-h" class="text-step-2 font-bold">Sales</h2>
         <dl data-totals class="grid grid-cols-2 gap-2 sm:grid-cols-4"></dl>
         <div class="grid gap-4 lg:grid-cols-3">
@@ -217,7 +237,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="items-h" class="grid gap-3">
+      <section id="items" aria-labelledby="items-h" class="grid gap-3 scroll-mbs-20">
         <div class="flex flex-wrap items-center gap-2">
           <h2 id="items-h" class="me-auto text-step-2 font-bold">Items</h2>
           <button
@@ -297,6 +317,108 @@
         Dark mode
       </button>
     </footer>
+
+    <dialog
+      id="site-drawer"
+      data-drawer
+      aria-label="Site navigation"
+      class="m-0 border-0 bg-drawer p-0 text-black block-dvh max-block-none inline-[min(78vw,1500px)] max-inline-none"
+    >
+      <div class="flex min-block-full flex-col">
+        <div class="px-[36px] pt-4">
+          <button
+            type="button"
+            data-close-drawer
+            class="flex items-center gap-2 font-bold text-drawer-hover min-block-11 min-inline-11"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="block-6 inline-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 4l16 16M20 4L4 20" />
+            </svg>
+            <span>Close</span>
+          </button>
+        </div>
+        <div class="grid flex-1 gap-fluid-l px-[36px] py-fluid-m min-[720px]:grid-cols-2">
+          <div class="flex flex-col gap-fluid-m">
+            <nav data-drawer-nav aria-label="Sections">
+              <ul class="flex flex-col">
+                <li>
+                  <a
+                    class="font-serif text-step-3 leading-[46px] hover:text-drawer-hover focus:text-drawer-hover"
+                    href="#list"
+                    >List something</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="font-serif text-step-3 leading-[46px] hover:text-drawer-hover focus:text-drawer-hover"
+                    href="#target"
+                    >Target</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="font-serif text-step-3 leading-[46px] hover:text-drawer-hover focus:text-drawer-hover"
+                    href="#sales"
+                    >Sales</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="font-serif text-step-3 leading-[46px] hover:text-drawer-hover focus:text-drawer-hover"
+                    href="#items"
+                    >Items</a
+                  >
+                </li>
+              </ul>
+            </nav>
+            <form data-drawer-signup class="grid max-w-[320px] gap-2">
+              <label for="drawer-email" class="text-step-n1 font-bold"
+                >Sign up for updates on new listings and price drops.</label
+              >
+              <input
+                id="drawer-email"
+                name="email"
+                type="email"
+                required
+                placeholder="Your email address"
+                class="w-full border-0 border-b border-black bg-transparent px-0 py-2 placeholder:font-serif placeholder:italic placeholder:text-[#404040]"
+              />
+              <div>
+                <button
+                  type="submit"
+                  class="border border-black bg-transparent px-4 py-2 font-bold min-block-11"
+                >
+                  Sign up
+                </button>
+              </div>
+              <p data-signup-status aria-live="polite" class="text-step-n1 font-bold"></p>
+            </form>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h2 class="font-serif text-step-3">Fire Sale</h2>
+            <p class="text-step-n1 font-bold">
+              Photo-to-draft listings, a confirm queue, and one money target. Nothing is listed
+              until you approve it.
+            </p>
+            <img src="favicon.svg" alt="Fire Sale flame mark" class="w-full max-w-[360px]" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-4 px-[36px] py-4 text-step-n1 font-bold">
+          <span>© 2026 Fire Sale</span>
+          <a class="hover:text-drawer-hover focus:text-drawer-hover" href="privacy.html"
+            >Privacy Policy</a
+          >
+          <a class="hover:text-drawer-hover focus:text-drawer-hover" href="/">Sign in</a>
+        </div>
+      </div>
+    </dialog>
 
     <dialog
       data-queue-dialog

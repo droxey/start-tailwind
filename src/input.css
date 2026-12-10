@@ -78,6 +78,11 @@
   --color-warn: oklch(46% 0.1 70);
   --color-danger: oklch(48% 0.18 25);
 
+  /* Asterisk drawer tokens (shell: --shell-drawer-bg / --shell-drawer-hover, SPACE_SHELL.md).
+     Fixed brand values; the drawer keeps this blue in dark mode too. */
+  --color-drawer: #2d90cf;
+  --color-drawer-hover: #abd3ec;
+
   /* No --font-sans override: v4.3.3's default lists explicit platform fonts instead of system-ui,
      so CJK text follows the page's lang on Windows (tailwindlabs/tailwindcss#20318). */
 }
@@ -163,5 +168,14 @@
 
   dialog::backdrop {
     background: oklch(0% 0 0 / 55%);
+  }
+
+  /* Asterisk drawer: no border, and the page stays visible beside it, so no scrim. */
+  [data-drawer] {
+    border: 0;
+  }
+
+  [data-drawer]::backdrop {
+    background: transparent;
   }
 }
