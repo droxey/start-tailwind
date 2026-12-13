@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Blank space shell</title><link rel="stylesheet" href="./shell.css"></head>
+<body><div id="app"></div><script type="module">
+import {mountShell} from "./shell.js";
+mountShell(document.querySelector("#app"),{title:"Blank Space",onFix:(c)=>window.dispatchEvent(new CustomEvent("space-fix",{detail:c})),
+tabs:[{id:"main",label:"Main",recordTypes:[{id:"items",label:"Item",primary:{label:"Act"},fields:[{key:"title",label:"Title",maxLength:120},{key:"status",label:"Status"},{key:"description",label:"Description",type:"textarea",maxLength:500}]}]}],
+records:{items:[{id:"1",title:"First record",status:"Open",description:"Replace this demo data in the host."}]},
+how:{pieces:[{title:"Records",line:"Your list",lesson:"Add, open, edit, and delete records."},{title:"Muse",line:"Fix opens chat",lesson:"The host opens the actual Muse chat."}],why:"One shell for every space.",flow:["Open a tab.","Act on a record.","Undo if needed."],roles:"Muse keeps the shell. Dani chooses the work."}});
+</script></body></html>
